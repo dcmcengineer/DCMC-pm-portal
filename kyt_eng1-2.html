@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="th">
+<!-- BUILD 20261224.1 · เลือกกลุ่ม ENG 1 / ENG 2, เตือนเมื่อกลุ่มนั้นบันทึกวันนี้แล้ว, วันที่เริ่มต้นเป็นเวลาไทย (เดิมก่อน 07:00 ขึ้นเป็นเมื่อวาน) -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -238,6 +239,38 @@
     color: #555043;
   }
   
+  .groups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .groups input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+  }
+  .groups label {
+    display: block;
+    text-align: center;
+    padding: 14px 8px;
+    font-size: 18px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .groups input:checked + label {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--yellow);
+  }
+  .groups input:focus-visible + label {
+    box-shadow: 0 0 0 3px rgba(225,83,31,.35);
+  }
   .submit-wrap {
     padding: 4px 16px 20px;
   }
@@ -292,22 +325,13 @@
     border: 1px solid #F3C3AF;
   }
   
-  .config-note {
-    margin: 0 16px 20px;
-    font-size: 11px;
+  .build {
+    margin: 0 16px 12px;
+    font-size: 10px;
     color: #9C9686;
-    line-height: 1.5;
-    border-top: 1px solid var(--line);
-    padding-top: 10px;
+    text-align: right;
   }
   
-  .config-note code {
-    background: #EFEBDD;
-    padding: 1px 4px;
-    border-radius: 4px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-  }
 
   .modal-overlay {
     position: fixed;
@@ -462,9 +486,19 @@
     <div class="stripe"></div>
 
     <form id="kytForm">
-      <div class="field">
+      <div class="field" role="radiogroup" aria-labelledby="groupLabel">
         <div class="step-row">
           <div class="step-num">1</div>
+          <label id="groupLabel">กลุ่ม</label>
+        </div>
+        <div class="groups">
+          <div><input type="radio" name="group" id="g1" value="ENG 1" required><label for="g1">ENG 1</label></div>
+          <div><input type="radio" name="group" id="g2" value="ENG 2"><label for="g2">ENG 2</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="step-row">
+          <div class="step-num">2</div>
           <label for="date">วันที่</label>
         </div>
         <input type="date" id="date" name="date" required>
@@ -472,7 +506,7 @@
 
       <div class="field">
         <div class="step-row">
-          <div class="step-num">2</div>
+          <div class="step-num">3</div>
           <label for="process">กระบวนการทำงาน</label>
         </div>
         <input type="text" id="process" name="process" placeholder="เช่น การเปลี่ยนเสาอัพไร้ท์" required>
@@ -480,7 +514,7 @@
 
       <div class="field">
         <div class="step-row">
-          <div class="step-num">3</div>
+          <div class="step-num">4</div>
           <label for="hazard">อุบัติเหตุหรืออันตรายที่อาจเกิดขึ้น</label>
         </div>
         <textarea id="hazard" name="hazard" placeholder="ระบุจุดเสี่ยงหรือสิ่งที่เป็นอันตรายในหน้างาน" required></textarea>
@@ -488,7 +522,7 @@
 
       <div class="field">
         <div class="step-row">
-          <div class="step-num">4</div>
+          <div class="step-num">5</div>
           <label for="control">มาตรการควบคุมและป้องกัน</label>
         </div>
         <textarea id="control" name="control" placeholder="ระบุมาตรการหรือขั้นตอนที่จะทำเพื่อเลี่ยงความเสี่ยง" required></textarea>
@@ -496,7 +530,7 @@
 
       <div class="field">
         <div class="step-row">
-          <div class="step-num">5</div>
+          <div class="step-num">6</div>
           <label for="kytPhrase">คำชี้นิ้วเรียกขาน (KYT)</label>
         </div>
         <div class="hint">ข้อความที่สมาชิกเปล่งเสียงพูดพร้อมเพรียงกัน</div>
@@ -505,7 +539,7 @@
 
       <div class="field">
         <div class="step-row">
-          <div class="step-num">6</div>
+          <div class="step-num">7</div>
           <label for="participants">จำนวนผู้ร่วมกิจกรรม</label>
         </div>
         <div class="participants-row">
@@ -525,16 +559,19 @@
       <button class="submit" id="submitBtn" type="submit" form="kytForm">บันทึกข้อมูล</button>
     </div>
 
-    <div class="config-note">
-      หมายเหตุ: กรุณาตั้งค่าเชื่อมต่อโดยนำ URL เว็บแอปของ Google Sheet มาใส่แทนที่ข้อความ <code>WEB_APP_URL</code> ในส่วนสคริปต์
+    <div class="build">build 20261224.1</div>
     </div>
-  </div>
 
   <!-- 1. กล่องข้อความยืนยันการบันทึกข้อมูล (Confirmation Popup) -->
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-card">
-      <div class="modal-header">🤔 ยืนยันการบันทึกกิจกรรม</div>
+      <div class="modal-header" id="confTitle">🤔 ยืนยันการบันทึกกิจกรรม</div>
       <div class="modal-body">
+        <div class="status" id="dupNote" style="margin: 0 0 14px;"></div>
+        <div class="modal-info-item">
+          <div class="modal-info-label">🏷️ กลุ่ม</div>
+          <div class="modal-info-val" id="confGroup">-</div>
+        </div>
         <div class="modal-info-item">
           <div class="modal-info-label">📅 ยืนยัน KYT สำหรับวันที่</div>
           <div class="modal-info-val" id="confDate">-</div>
@@ -561,10 +598,11 @@
       <div class="modal-header">🎉 บันทึกสำเร็จ</div>
       <div class="modal-body" style="text-align: center; padding: 30px 20px;">
         <div style="font-size: 48px; margin-bottom: 12px;">✔️</div>
-        <div style="font-size: 18px; font-weight: 600; color: var(--green);">บันทึกข้อมูลเรียบร้อยแล้ว</div>
+        <div style="font-size: 18px; font-weight: 600; color: var(--green);" id="okText">บันทึกข้อมูลเรียบร้อยแล้ว</div>
         <div style="font-size: 13px; color: #7A7568; margin-top: 6px;">ระบบเก็บรายละเอียดการทำกิจกรรม KYT เข้าตารางชีตเรียบร้อยแล้วครับ</div>
       </div>
       <div class="modal-footer">
+        <button type="button" class="modal-btn cancel" id="btnOther">บันทึกอีกกลุ่ม</button>
         <button type="button" class="modal-btn success-ok" id="btnSuccessOk">ตกลง</button>
       </div>
     </div>
@@ -576,8 +614,17 @@
 
   // กำหนดวันที่เริ่มต้นเป็นวันปัจจุบัน
   const dateInput = document.getElementById('date');
-  const today = new Date();
-  dateInput.value = today.toISOString().split('T')[0];
+  // ใช้วันที่ตามเวลาเครื่อง (toISOString เป็นเวลา UTC ก่อน 07:00 จะได้วันที่เมื่อวาน)
+  function localToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  dateInput.value = localToday();
+  const GROUPS = ['ENG 1', 'ENG 2'];
+  const groupValue = () => (document.querySelector('input[name="group"]:checked') || {}).value || '';
+  function setGroup(g) {
+    document.querySelectorAll('input[name="group"]').forEach(x => { x.checked = x.value === g; });
+  }
 
   // ควบคุมปุ่มบวกและลบจำนวนผู้เข้าร่วมกิจกรรม
   const participants = document.getElementById('participants');
@@ -625,6 +672,7 @@
 
     // เตรียม Payload ข้อมูล
     pendingPayload = {
+      group: groupValue(),
       date: dateInput.value,
       process: document.getElementById('process').value,
       hazard: document.getElementById('hazard').value,
@@ -633,14 +681,21 @@
       participants: participants.value
     };
 
-    // ใส่ข้อมูลรายละเอียดลงไปในหน้าต่างแจ้งยืนยัน
+    openConfirm(false);
+  });
+  // เปิดหน้าต่างยืนยัน (duplicate = กลุ่มนี้มีข้อมูลของวันนี้แล้ว)
+  function openConfirm(duplicate) {
+    document.getElementById('confTitle').textContent = duplicate ? '⚠️ บันทึกซ้ำหรือไม่' : '🤔 ยืนยันการบันทึกกิจกรรม';
+    const note = document.getElementById('dupNote');
+    note.className = duplicate ? 'status err' : 'status';
+    note.textContent = duplicate ? `กลุ่ม ${pendingPayload.group} บันทึก KYT ของวันที่ ${formatDate(pendingPayload.date)} แล้ว ตรวจว่าเลือกกลุ่มถูกหรือไม่ ถ้าต้องการบันทึกเพิ่มอีกรายการให้กด "ใช่"` : '';
+    document.getElementById('confGroup').textContent = pendingPayload.group;
     confDate.textContent = formatDate(pendingPayload.date);
     confPhrase.textContent = pendingPayload.kytPhrase;
     confParts.textContent = pendingPayload.participants;
 
-    // เปิดการแสดงผลหน้าต่างยืนยัน (Confirmation Popup)
     confirmModal.classList.add('active');
-  });
+  }
 
   // หากผู้ใช้เลือกกดปุ่ม "ไม่ใช่" (ยกเลิก)
   btnCancel.addEventListener('click', () => {
@@ -653,39 +708,60 @@
     confirmModal.classList.remove('active');
     if (!pendingPayload) return;
 
-    if (WEB_APP_URL.includes('PASTE_YOUR')) {
-      statusBox.className = 'status err';
-      statusBox.textContent = '❌ ข้อมูลไม่สามารถบันทึกได้เนื่องจากยังไม่ได้ตั้งค่าคีย์เชื่อมโยง WEB_APP_URL ในส่วนสคริปต์';
+    const payload = pendingPayload;
       pendingPayload = null;
-      return;
-    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'กำลังส่งข้อมูล...';
 
     try {
-      await fetch(WEB_APP_URL, {
+      const res = await fetch(WEB_APP_URL, {
         method: 'POST',
-        mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(pendingPayload)
+        body: JSON.stringify(payload)
       });
       
-      // แสดงหน้าต่างป็อปอัพสำเร็จ (Success Modal)
+      const out = await res.json();
+      if (out.status === 'duplicate') {
+        pendingPayload = { ...payload, force: true };
+        openConfirm(true);
+        return;
+      }
+      if (out.status !== 'success') throw new Error(out.message || 'เซิร์ฟเวอร์ไม่รับข้อมูล');
+      if (out.group !== payload.group) {
+        showError('⚠️ บันทึกแล้ว แต่ชีตยังไม่ได้เก็บชื่อกลุ่ม (สคริปต์ของชีต KYT ยังเป็นรุ่นเก่า) ไม่ต้องกดบันทึกซ้ำ กรุณาแจ้งผู้ดูแล');
+        return;
+      }
+      const other = GROUPS.find(g => g !== payload.group);
+      document.getElementById('okText').textContent = `บันทึกของกลุ่ม ${payload.group} เรียบร้อยแล้ว`;
+      btnOther.textContent = `บันทึก ${other} ต่อ`;
+      btnOther.dataset.group = other;
+      btnOther.dataset.date = payload.date;
       successModal.classList.add('active');
       
       // เคลียร์ค่าในฟอร์มเตรียมสำหรับการลงข้อมูลชุดถัดไป
       form.reset();
-      dateInput.value = new Date().toISOString().split('T')[0];
+      dateInput.value = localToday();
       participants.value = 1;
     } catch (err) {
-      statusBox.className = 'status err';
-      statusBox.textContent = '❌ เกิดปัญหาขัดข้องชั่วคราวในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตหรือ URL ปลายทางของคุณ';
+      showError('❌ ยังยืนยันไม่ได้ว่าบันทึกสำเร็จ ข้อมูลยังอยู่ในฟอร์ม กรุณาตรวจอินเทอร์เน็ตแล้วกดบันทึกอีกครั้ง (ถ้าบันทึกไปแล้วระบบจะเตือนว่าซ้ำ) · ' + err.message);
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'บันทึกข้อมูล';
-      pendingPayload = null;
     }
+  });
+  function showError(text) {
+    statusBox.className = 'status err';
+    statusBox.style.display = 'block';
+    statusBox.textContent = text;
+    }
+  // บันทึกอีกกลุ่มต่อทันที โดยใช้วันที่เดิม
+  const btnOther = document.getElementById('btnOther');
+  btnOther.addEventListener('click', () => {
+    successModal.classList.remove('active');
+    setGroup(btnOther.dataset.group);
+    dateInput.value = btnOther.dataset.date;
+    window.scrollTo(0, 0);
   });
 
   // ปิดป็อปอัพแจ้งบันทึกเสร็จสมบูรณ์เมื่อกดปุ่ม "ตกลง"
